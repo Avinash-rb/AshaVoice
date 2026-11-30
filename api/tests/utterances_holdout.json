@@ -1,0 +1,111 @@
+[
+  {
+    "template": "hbnc_visit",
+    "text": "चौबीस घंटे में लगभग 8 बार दूध पिलाती हूँ",
+    "expected": {
+      "feeds_per_day": 8
+    }
+  },
+  {
+    "template": "hbnc_visit",
+    "text": "baby ko bukhar nahi hai, temperature 98.4 hai",
+    "expected": {
+      "temperature_f": 98.4
+    }
+  },
+  {
+    "template": "hbnc_visit",
+    "text": "नाभि से थोड़ा पस निकल रहा है",
+    "expected": {
+      "cord_status": "infected"
+    }
+  },
+  {
+    "template": "hbnc_visit",
+    "text": "साँस बहुत तेज़ चल रही है, गिनी तो 70",
+    "expected": {
+      "breaths_per_min": 70
+    }
+  },
+  {
+    "template": "hbnc_visit",
+    "text": "माँ को बुखार है, कल से 101 डिग्री",
+    "expected": {
+      "mother_fever": true
+    }
+  },
+  {
+    "template": "hbnc_visit",
+    "text": "बच्चे को गुनगुने पानी से नहलाया और कंबल में लपेट कर रखा है",
+    "expected": {
+      "kept_warm": true
+    }
+  },
+  {
+    "template": "anc_visit",
+    "text": "बीपी एक सौ चालीस बाय नब्बे आया",
+    "expected": {
+      "bp": {
+        "sys": 140,
+        "dia": 90
+      }
+    }
+  },
+  {
+    "template": "anc_visit",
+    "text": "मेरा वजन पचपन किलो है",
+    "expected": {
+      "weight_kg": 55
+    }
+  },
+  {
+    "template": "anc_visit",
+    "text": "गोली रोज खाती हूं",
+    "expected": {
+      "ifa_daily": true
+    }
+  },
+  {
+    "template": "anc_visit",
+    "text": "डिलीवरी प्राइवेट अस्पताल में करवाएंगे",
+    "expected": {
+      "delivery_place": "private_facility"
+    }
+  },
+  {
+    "template": "anc_visit",
+    "text": "पेट में दर्द नहीं है पर थोड़ा खून आया था",
+    "expected": {
+      "bleeding": true,
+      "bleeding_amount": "spotting"
+    }
+  },
+  {
+    "template": "anc_visit",
+    "text": "बच्चा खूब लात मारता है",
+    "expected": {
+      "fetal_movement_ok": true
+    }
+  },
+  {
+    "template": "anc_visit",
+    "text": "एम्बुलेंस का नंबर ले लिया है, 108 बुलाएंगे",
+    "expected": {
+      "transport_ready": true
+    }
+  },
+  {
+    "template": "anc_visit",
+    "text": "चेहरे पर कोई सूजन नहीं है",
+    "expected": {
+      "swelling": false
+    }
+  },
+  {
+    "template": "anc_visit",
+    "text": "Hb 10.2 था पिछले महीने",
+    "expected": {
+      "hb_g_dl": 10.2
+    }
+  }
+]
