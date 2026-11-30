@@ -1,0 +1,835 @@
+{
+  "id": "hbnc_visit",
+  "version": 2,
+  "title": {
+    "en": "Newborn home visit (HBNC)",
+    "hi": "नवजात शिशु गृह भ्रमण"
+  },
+  "subject": "child",
+  "source_note": "DRAFT. Fields and thresholds are based on HBNC / IMNCI danger signs and must be checked against the official state HBNC format before real use.",
+  "schedule": {
+    "anchor": "dob",
+    "offsets_days": [
+      3,
+      7,
+      14,
+      21,
+      28,
+      42
+    ],
+    "labels": [
+      "Day 3",
+      "Day 7",
+      "Day 14",
+      "Day 21",
+      "Day 28",
+      "Day 42"
+    ]
+  },
+  "incentive": {
+    "code": "HBNC",
+    "when": "all_scheduled_done"
+  },
+  "fields": [
+    {
+      "key": "baby_weight_kg",
+      "type": "number",
+      "unit": "kg",
+      "min": 0.5,
+      "max": 8,
+      "keywords": [
+        "वज़न",
+        "वजन",
+        "किलो",
+        "ग्राम",
+        "weight",
+        "wajan",
+        "kilo",
+        "kg"
+      ],
+      "label": {
+        "en": "Baby's weight",
+        "hi": "बच्चे का वज़न"
+      },
+      "describe": "Baby's weight in kilograms",
+      "q": {
+        "hi": "बच्चे का वज़न कितना है?"
+      }
+    },
+    {
+      "key": "breastfeeding_well",
+      "type": "yesno",
+      "keywords": [
+        "ठीक से दूध",
+        "चूस",
+        "पी रहा",
+        "पी रही",
+        "पीता",
+        "पीती",
+        "पी नहीं",
+        "feed",
+        "suck",
+        "pee raha"
+      ],
+      "neg_words": [
+        "कम",
+        "kam",
+        "less",
+        "नहीं के बराबर"
+      ],
+      "label": {
+        "en": "Breastfeeding well",
+        "hi": "ठीक से दूध पी रहा है"
+      },
+      "describe": "The baby is sucking and breastfeeding well",
+      "q": {
+        "hi": "क्या बच्चा ठीक से माँ का दूध पी रहा है?"
+      }
+    },
+    {
+      "key": "feeding_problem_days",
+      "type": "number",
+      "unit": "days",
+      "min": 0,
+      "max": 60,
+      "keywords": [
+        "दिन से",
+        "कल से",
+        "परसों से",
+        "हफ्ते",
+        "हफ़्ते",
+        "since",
+        "din se"
+      ],
+      "ask_if": {
+        "field": "breastfeeding_well",
+        "op": "==",
+        "value": false
+      },
+      "label": {
+        "en": "Not feeding well since (days)",
+        "hi": "कितने दिन से दूध कम पी रहा"
+      },
+      "describe": "For how many days the baby has not been feeding well",
+      "q": {
+        "hi": "कितने दिन से बच्चा ठीक से दूध नहीं पी रहा?"
+      },
+      "requires_words": [
+        "दूध",
+        "पी रहा",
+        "पी रही",
+        "पीता",
+        "पीती",
+        "चूस",
+        "feed",
+        "doodh"
+      ]
+    },
+    {
+      "key": "feeds_per_day",
+      "type": "number",
+      "unit": "times/day",
+      "min": 1,
+      "max": 30,
+      "keywords": [
+        "दिन में",
+        "बार दूध",
+        "पिलाती",
+        "पिलाते",
+        "feeds",
+        "times a day",
+        "din mein"
+      ],
+      "label": {
+        "en": "Feeds per day",
+        "hi": "दिन में कितनी बार दूध"
+      },
+      "describe": "How many times a day the baby is breastfed",
+      "q": {
+        "hi": "दिन में कितनी बार दूध पिलाती हैं?"
+      }
+    },
+    {
+      "key": "only_breastmilk",
+      "type": "yesno",
+      "keywords": [
+        "सिर्फ",
+        "केवल",
+        "घुट्टी",
+        "शहद",
+        "ऊपर का",
+        "ऊपर से",
+        "पानी नहीं",
+        "पानी पिला",
+        "sirf",
+        "ghutti",
+        "only",
+        "honey"
+      ],
+      "label": {
+        "en": "Only breast milk",
+        "hi": "सिर्फ माँ का दूध"
+      },
+      "describe": "The baby gets only breast milk, nothing else (no water, honey, ghutti or animal milk)",
+      "q": {
+        "hi": "क्या बच्चे को सिर्फ माँ का दूध दिया जा रहा है? पानी, शहद या घुट्टी तो नहीं?"
+      }
+    },
+    {
+      "key": "temperature_f",
+      "type": "number",
+      "unit": "°F",
+      "min": 90,
+      "max": 108,
+      "keywords": [
+        "तापमान",
+        "डिग्री",
+        "थर्मामीटर",
+        "बुखार",
+        "temperature",
+        "degree",
+        "fever",
+        "bukhar"
+      ],
+      "exclude_words": [
+        "माँ",
+        "मां",
+        "मुझे",
+        "मेरा",
+        "मेरी",
+        "mother",
+        "maa",
+        "mujhe"
+      ],
+      "label": {
+        "en": "Baby's temperature",
+        "hi": "बच्चे का तापमान"
+      },
+      "describe": "Baby's temperature in degrees Fahrenheit",
+      "q": {
+        "hi": "थर्मामीटर से बच्चे का तापमान कितना आया?"
+      }
+    },
+    {
+      "key": "fever_days",
+      "type": "number",
+      "unit": "days",
+      "min": 0,
+      "max": 60,
+      "keywords": [
+        "दिन से",
+        "कल से",
+        "परसों से",
+        "हफ्ते",
+        "हफ़्ते",
+        "since",
+        "din se"
+      ],
+      "ask_if": {
+        "field": "temperature_f",
+        "op": ">=",
+        "value": 99.5
+      },
+      "label": {
+        "en": "Fever since (days)",
+        "hi": "बुखार कितने दिन से"
+      },
+      "describe": "For how many days the baby has had fever",
+      "q": {
+        "hi": "बच्चे को बुखार कितने दिन से है?"
+      },
+      "requires_words": [
+        "बुखार",
+        "तापमान",
+        "गर्म",
+        "fever",
+        "bukhar"
+      ]
+    },
+    {
+      "key": "breaths_per_min",
+      "type": "number",
+      "unit": "/min",
+      "min": 10,
+      "max": 120,
+      "keywords": [
+        "साँस",
+        "सांस",
+        "saans",
+        "breath"
+      ],
+      "label": {
+        "en": "Breaths per minute",
+        "hi": "एक मिनट में साँस"
+      },
+      "describe": "Number of breaths counted in one full minute",
+      "q": {
+        "hi": "एक मिनट तक बच्चे की साँस गिनिए। कितनी बार हुई?"
+      }
+    },
+    {
+      "key": "chest_indrawing",
+      "type": "yesno",
+      "keywords": [
+        "छाती",
+        "धँस",
+        "धंस",
+        "पसली",
+        "chest"
+      ],
+      "label": {
+        "en": "Chest in-drawing",
+        "hi": "साँस लेते समय छाती धँसना"
+      },
+      "describe": "The lower chest sinks in when the baby breathes in",
+      "q": {
+        "hi": "साँस लेते समय क्या बच्चे की छाती अंदर धँसती है?"
+      }
+    },
+    {
+      "key": "cord_status",
+      "type": "choice",
+      "keywords": [
+        "नाल",
+        "नाभि",
+        "naal",
+        "cord"
+      ],
+      "label": {
+        "en": "Umbilical cord",
+        "hi": "नाल"
+      },
+      "describe": "Condition of the umbilical cord stump",
+      "options": [
+        {
+          "key": "dry",
+          "label": {
+            "en": "Dry and clean",
+            "hi": "सूखी और साफ़"
+          },
+          "synonyms": [
+            "सूखी",
+            "सूखा",
+            "सूख",
+            "साफ",
+            "साफ़",
+            "ठीक",
+            "dry",
+            "sukhi",
+            "sukh",
+            "clean",
+            "theek"
+          ]
+        },
+        {
+          "key": "infected",
+          "label": {
+            "en": "Red, pus or bleeding",
+            "hi": "लाल, मवाद या खून"
+          },
+          "synonyms": [
+            "लाल",
+            "मवाद",
+            "पीप",
+            "पस",
+            "खून",
+            "सूजन",
+            "बदबू",
+            "red",
+            "pus",
+            "bleeding",
+            "lal",
+            "mawad"
+          ]
+        }
+      ],
+      "q": {
+        "hi": "नाल कैसी है? सूखी है, या लाल और मवाद वाली?"
+      }
+    },
+    {
+      "key": "jaundice",
+      "type": "yesno",
+      "keywords": [
+        "पीला",
+        "पीली",
+        "पीले",
+        "पीलिया",
+        "peela",
+        "yellow",
+        "jaundice"
+      ],
+      "label": {
+        "en": "Yellow eyes or skin",
+        "hi": "आँखें या त्वचा पीली"
+      },
+      "describe": "The baby's eyes, skin, palms or soles look yellow (jaundice)",
+      "q": {
+        "hi": "क्या बच्चे की आँखें या त्वचा पीली दिख रही है?"
+      }
+    },
+    {
+      "key": "palms_soles_yellow",
+      "type": "yesno",
+      "keywords": [
+        "हथेली",
+        "तलवे",
+        "तलुए",
+        "palm",
+        "sole"
+      ],
+      "ask_if": {
+        "field": "jaundice",
+        "op": "==",
+        "value": true
+      },
+      "label": {
+        "en": "Palms or soles yellow too",
+        "hi": "हथेली या तलवे भी पीले"
+      },
+      "describe": "The baby's palms or soles are also yellow (severe jaundice)",
+      "q": {
+        "hi": "क्या बच्चे की हथेली और तलवे भी पीले हैं?"
+      }
+    },
+    {
+      "key": "jaundice_better",
+      "type": "yesno",
+      "keywords": [
+        "पीलापन",
+        "पीलिया",
+        "कम हुआ",
+        "कम हो",
+        "ठीक हो",
+        "yellow"
+      ],
+      "ask_if": {
+        "field": "_prev.jaundice",
+        "op": "==",
+        "value": true
+      },
+      "label": {
+        "en": "Jaundice from last visit: better now",
+        "hi": "पिछली बार का पीलापन अब कम"
+      },
+      "describe": "Yellowness seen at the last visit has reduced since then",
+      "q": {
+        "hi": "पिछली बार बच्चे की आँखें पीली थीं। क्या अब पीलापन कम हो गया है?"
+      }
+    },
+    {
+      "key": "baby_active",
+      "type": "yesno",
+      "keywords": [
+        "रोता",
+        "रोती",
+        "हिलाता",
+        "हिलाती",
+        "सुस्त",
+        "सक्रिय",
+        "हाथ पैर",
+        "active",
+        "cry",
+        "sust"
+      ],
+      "neg_words": [
+        "सुस्त",
+        "sust",
+        "lethargic",
+        "ढीला",
+        "ढीली",
+        "कम"
+      ],
+      "label": {
+        "en": "Active, cries normally",
+        "hi": "बच्चा सक्रिय है, ठीक से रोता है"
+      },
+      "describe": "The baby moves, is active and cries normally (not lethargic)",
+      "q": {
+        "hi": "क्या बच्चा ठीक से हाथ-पैर हिलाता और रोता है?"
+      }
+    },
+    {
+      "key": "convulsions",
+      "type": "yesno",
+      "keywords": [
+        "झटके",
+        "झटका",
+        "दौरा",
+        "दौरे",
+        "ऐंठन",
+        "jhatke",
+        "fits",
+        "convulsion",
+        "seizure"
+      ],
+      "label": {
+        "en": "Fits / convulsions",
+        "hi": "झटके आना"
+      },
+      "describe": "The baby has had fits or convulsions",
+      "q": {
+        "hi": "क्या बच्चे को कभी झटके आए हैं?"
+      }
+    },
+    {
+      "key": "kept_warm",
+      "type": "yesno",
+      "keywords": [
+        "गर्म",
+        "गरम",
+        "लपेट",
+        "कपड़े",
+        "ढक",
+        "garam",
+        "warm",
+        "wrap"
+      ],
+      "label": {
+        "en": "Kept warm",
+        "hi": "बच्चे को गर्म रखा जा रहा है"
+      },
+      "describe": "The baby is kept warm: wrapped, head covered, skin-to-skin with the mother",
+      "q": {
+        "hi": "क्या बच्चे को कपड़े में लपेटकर गर्म रखा जा रहा है?"
+      }
+    },
+    {
+      "key": "mother_fever",
+      "type": "yesno",
+      "keywords": [
+        "बुखार",
+        "bukhar",
+        "fever"
+      ],
+      "requires_words": [
+        "माँ",
+        "मां",
+        "मुझे",
+        "मेरा",
+        "मेरी",
+        "आपको",
+        "आप",
+        "मैं",
+        "mother",
+        "maa",
+        "mujhe",
+        "aapko",
+        "main"
+      ],
+      "label": {
+        "en": "Mother has fever",
+        "hi": "माँ को बुखार"
+      },
+      "describe": "The mother has fever",
+      "q": {
+        "hi": "माँ, क्या आपको बुखार है?"
+      }
+    },
+    {
+      "key": "mother_heavy_bleeding",
+      "type": "yesno",
+      "keywords": [
+        "खून",
+        "रक्तस्राव",
+        "khoon",
+        "bleeding"
+      ],
+      "requires_words": [
+        "माँ",
+        "मां",
+        "मुझे",
+        "मेरा",
+        "मेरी",
+        "आपको",
+        "आप",
+        "मैं",
+        "mother",
+        "maa",
+        "mujhe",
+        "aapko",
+        "main"
+      ],
+      "label": {
+        "en": "Mother: heavy bleeding",
+        "hi": "माँ को ज़्यादा खून आना"
+      },
+      "describe": "The mother has heavy bleeding after delivery",
+      "q": {
+        "hi": "क्या आपको ज़्यादा खून आ रहा है?"
+      }
+    },
+    {
+      "key": "pad_soaked_hour",
+      "type": "yesno",
+      "keywords": [
+        "पैड",
+        "कपड़ा",
+        "भीग",
+        "pad"
+      ],
+      "ask_if": {
+        "field": "mother_heavy_bleeding",
+        "op": "==",
+        "value": true
+      },
+      "label": {
+        "en": "Soaks a pad within an hour",
+        "hi": "एक घंटे में पैड भीग जाता है"
+      },
+      "describe": "The mother soaks a pad or cloth within one hour",
+      "q": {
+        "hi": "क्या एक घंटे के अंदर पूरा पैड या कपड़ा भीग जाता है?"
+      }
+    }
+  ],
+  "danger": [
+    {
+      "id": "severe_jaundice",
+      "severity": "refer",
+      "when": {
+        "field": "palms_soles_yellow",
+        "op": "==",
+        "value": true
+      },
+      "msg": {
+        "en": "Yellow palms or soles: severe jaundice, refer urgently today.",
+        "hi": "हथेली या तलवे पीले: गंभीर पीलिया, आज ही तुरंत रेफर करें।"
+      }
+    },
+    {
+      "id": "jaundice_not_better",
+      "severity": "refer",
+      "when": {
+        "field": "jaundice_better",
+        "op": "==",
+        "value": false
+      },
+      "msg": {
+        "en": "Jaundice not improving since the last visit: refer.",
+        "hi": "पिछले भ्रमण से पीलिया कम नहीं हुआ: रेफर करें।"
+      }
+    },
+    {
+      "id": "pph",
+      "severity": "refer",
+      "when": {
+        "field": "pad_soaked_hour",
+        "op": "==",
+        "value": true
+      },
+      "msg": {
+        "en": "Mother soaking a pad within an hour: emergency, call 108.",
+        "hi": "माँ का एक घंटे में पैड भीगना: आपातकाल, 108 बुलाएँ।"
+      }
+    },
+    {
+      "id": "convulsions",
+      "severity": "refer",
+      "when": {
+        "field": "convulsions",
+        "op": "==",
+        "value": true
+      },
+      "msg": {
+        "en": "Convulsions: emergency. Take to hospital now (call 108).",
+        "hi": "झटके: आपातकाल। तुरंत अस्पताल ले जाएँ (108 पर कॉल करें)।"
+      }
+    },
+    {
+      "id": "not_feeding",
+      "severity": "refer",
+      "when": {
+        "field": "breastfeeding_well",
+        "op": "==",
+        "value": false
+      },
+      "msg": {
+        "en": "Not feeding well: refer to the health centre today.",
+        "hi": "ठीक से दूध नहीं पी रहा: आज ही स्वास्थ्य केंद्र भेजें।"
+      }
+    },
+    {
+      "id": "fast_breathing",
+      "severity": "refer",
+      "when": {
+        "field": "breaths_per_min",
+        "op": ">=",
+        "value": 60
+      },
+      "msg": {
+        "en": "Fast breathing (60 or more a minute): refer.",
+        "hi": "तेज़ साँस (एक मिनट में 60 या ज़्यादा): रेफर करें।"
+      }
+    },
+    {
+      "id": "chest_indrawing",
+      "severity": "refer",
+      "when": {
+        "field": "chest_indrawing",
+        "op": "==",
+        "value": true
+      },
+      "msg": {
+        "en": "Chest in-drawing: refer.",
+        "hi": "छाती धँसना: रेफर करें।"
+      }
+    },
+    {
+      "id": "fever",
+      "severity": "refer",
+      "when": {
+        "field": "temperature_f",
+        "op": ">=",
+        "value": 99.5
+      },
+      "msg": {
+        "en": "Fever (99.5°F or more): refer.",
+        "hi": "बुखार (99.5°F या ज़्यादा): रेफर करें।"
+      }
+    },
+    {
+      "id": "too_cold",
+      "severity": "refer",
+      "when": {
+        "field": "temperature_f",
+        "op": "<",
+        "value": 95.9
+      },
+      "msg": {
+        "en": "Too cold (below 95.9°F): warm skin-to-skin with the mother and refer.",
+        "hi": "बच्चा ठंडा (95.9°F से कम): माँ से चिपकाकर गर्म करें और रेफर करें।"
+      }
+    },
+    {
+      "id": "cord_infection",
+      "severity": "refer",
+      "when": {
+        "field": "cord_status",
+        "op": "==",
+        "value": "infected"
+      },
+      "msg": {
+        "en": "Cord red, pus or bleeding: refer.",
+        "hi": "नाल लाल / मवाद / खून: रेफर करें।"
+      }
+    },
+    {
+      "id": "jaundice",
+      "severity": "refer",
+      "when": {
+        "field": "jaundice",
+        "op": "==",
+        "value": true
+      },
+      "msg": {
+        "en": "Yellow eyes or skin: refer for a jaundice check.",
+        "hi": "आँखें या त्वचा पीली: पीलिया की जाँच के लिए रेफर करें।"
+      }
+    },
+    {
+      "id": "lethargic",
+      "severity": "refer",
+      "when": {
+        "field": "baby_active",
+        "op": "==",
+        "value": false
+      },
+      "msg": {
+        "en": "Baby not active / not crying normally: refer.",
+        "hi": "बच्चा सुस्त है / ठीक से नहीं रोता: रेफर करें।"
+      }
+    },
+    {
+      "id": "mother_fever",
+      "severity": "refer",
+      "when": {
+        "field": "mother_fever",
+        "op": "==",
+        "value": true
+      },
+      "msg": {
+        "en": "Mother has fever: refer the mother.",
+        "hi": "माँ को बुखार: माँ को रेफर करें।"
+      }
+    },
+    {
+      "id": "mother_bleeding",
+      "severity": "refer",
+      "when": {
+        "field": "mother_heavy_bleeding",
+        "op": "==",
+        "value": true
+      },
+      "msg": {
+        "en": "Mother has heavy bleeding: emergency referral (call 108).",
+        "hi": "माँ को ज़्यादा खून: तुरंत रेफर करें (108)।"
+      }
+    },
+    {
+      "id": "low_weight",
+      "severity": "watch",
+      "when": {
+        "field": "baby_weight_kg",
+        "op": "<",
+        "value": 2.5
+      },
+      "msg": {
+        "en": "Low weight (below 2.5 kg): extra visits, keep warm, feed often.",
+        "hi": "कम वज़न (2.5 किलो से कम): अतिरिक्त भ्रमण, गर्म रखें, बार-बार दूध पिलाएँ।"
+      }
+    },
+    {
+      "id": "few_feeds",
+      "severity": "watch",
+      "when": {
+        "field": "feeds_per_day",
+        "op": "<",
+        "value": 8
+      },
+      "msg": {
+        "en": "Fewer than 8 feeds a day: counsel frequent breastfeeding.",
+        "hi": "दिन में 8 से कम बार दूध: बार-बार दूध पिलाने की सलाह दें।"
+      }
+    },
+    {
+      "id": "not_warm",
+      "severity": "advise",
+      "when": {
+        "field": "kept_warm",
+        "op": "==",
+        "value": false
+      },
+      "msg": {
+        "en": "Counsel: keep the baby wrapped, head covered, skin-to-skin.",
+        "hi": "सलाह: बच्चे को लपेटकर, सिर ढककर, माँ से चिपकाकर रखें।"
+      }
+    },
+    {
+      "id": "not_exclusive_bf",
+      "severity": "advise",
+      "when": {
+        "field": "only_breastmilk",
+        "op": "==",
+        "value": false
+      },
+      "msg": {
+        "en": "Counsel: only breast milk for 6 months. No water, honey or ghutti.",
+        "hi": "सलाह: 6 महीने तक सिर्फ माँ का दूध। पानी, शहद या घुट्टी नहीं।"
+      }
+    }
+  ],
+  "demo_transcript": [
+    "आशा: नमस्ते उमा जी, आज बच्चे का चौदहवाँ दिन है। बच्चा कैसा है?",
+    "उमा: नमस्ते दीदी। कल से बच्चा ठीक से दूध नहीं पी रहा, बहुत कम चूसता है।",
+    "आशा: चलो वज़न करते हैं। वज़न 2.4 किलो आया है।",
+    "आशा: तापमान देखती हूँ। 99 डिग्री... नहीं नहीं, 100.4 डिग्री है।",
+    "आशा: मैंने एक मिनट साँस गिनी, 64 बार हुई।",
+    "उमा: नाल तो सूख गई है, कोई मवाद नहीं है।",
+    "आशा: आँखें या त्वचा पीली तो नहीं लग रही? उमा: नहीं दीदी, पीली नहीं है।",
+    "उमा: रोता है, हाथ-पैर भी हिलाता है। झटके कभी नहीं आए।",
+    "उमा: सिर्फ अपना दूध देती हूँ, पानी या घुट्टी नहीं देती। कपड़े में लपेटकर रखती हूँ।",
+    "आशा: आपको बुखार या ज़्यादा खून तो नहीं आ रहा? उमा: नहीं दीदी, मैं ठीक हूँ।",
+    "उमा: वैसे मेरा ब्लड ग्रुप B पॉज़िटिव है। और रात को गाँव में गाड़ी नहीं मिलती।"
+  ]
+}

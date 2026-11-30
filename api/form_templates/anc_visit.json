@@ -1,0 +1,852 @@
+{
+  "id": "anc_visit",
+  "version": 2,
+  "title": {
+    "en": "Pregnancy check-up (ANC)",
+    "hi": "गर्भावस्था जाँच"
+  },
+  "subject": "woman",
+  "source_note": "DRAFT. Fields, schedule and thresholds must be checked against the state ANC register and MoHFW guidance before real use.",
+  "schedule": {
+    "anchor": "lmp",
+    "offsets_weeks": [
+      10,
+      20,
+      30,
+      36
+    ],
+    "labels": [
+      "ANC 1",
+      "ANC 2",
+      "ANC 3",
+      "ANC 4"
+    ]
+  },
+  "incentive": {
+    "code": "ANC_VISIT",
+    "when": "each_visit"
+  },
+  "fields": [
+    {
+      "key": "bp",
+      "type": "bp",
+      "keywords": [
+        "बीपी",
+        "ब्लड प्रेशर",
+        "रक्तचाप",
+        "बाय",
+        "bp",
+        "pressure"
+      ],
+      "label": {
+        "en": "Blood pressure",
+        "hi": "बीपी (रक्तचाप)"
+      },
+      "describe": "Blood pressure in mmHg, systolic over diastolic",
+      "q": {
+        "hi": "बीपी कितना आया?"
+      }
+    },
+    {
+      "key": "bp_medicine",
+      "type": "yesno",
+      "keywords": [
+        "दवा",
+        "दवाई",
+        "गोली",
+        "medicine",
+        "tablet"
+      ],
+      "ask_if": {
+        "any": [
+          {
+            "field": "_prev.bp.sys",
+            "op": ">=",
+            "value": 140
+          },
+          {
+            "field": "_prev.bp.dia",
+            "op": ">=",
+            "value": 90
+          }
+        ]
+      },
+      "label": {
+        "en": "Taking BP medicine (BP was high last time)",
+        "hi": "बीपी की दवा ले रही हैं"
+      },
+      "describe": "She is taking the blood-pressure medicine prescribed after the last high reading",
+      "q": {
+        "hi": "पिछली बार आपका बीपी ज़्यादा था। क्या आप बीपी की दवा ले रही हैं?"
+      },
+      "requires_words": [
+        "बीपी",
+        "ब्लड प्रेशर",
+        "रक्तचाप",
+        "bp",
+        "pressure"
+      ]
+    },
+    {
+      "key": "weight_kg",
+      "type": "number",
+      "unit": "kg",
+      "min": 30,
+      "max": 150,
+      "keywords": [
+        "वज़न",
+        "वजन",
+        "किलो",
+        "weight",
+        "wajan",
+        "kg"
+      ],
+      "label": {
+        "en": "Weight",
+        "hi": "वज़न"
+      },
+      "describe": "The pregnant woman's weight in kilograms",
+      "q": {
+        "hi": "आपका वज़न कितना है?"
+      }
+    },
+    {
+      "key": "hb_g_dl",
+      "type": "number",
+      "unit": "g/dL",
+      "min": 3,
+      "max": 18,
+      "keywords": [
+        "हीमोग्लोबिन",
+        "एचबी",
+        "खून की",
+        "hb",
+        "hemoglobin",
+        "haemoglobin"
+      ],
+      "label": {
+        "en": "Haemoglobin",
+        "hi": "हीमोग्लोबिन (खून)"
+      },
+      "describe": "Haemoglobin from the latest test, in g/dL",
+      "q": {
+        "hi": "पिछली जाँच में हीमोग्लोबिन कितना था?"
+      }
+    },
+    {
+      "key": "ifa_daily",
+      "type": "yesno",
+      "keywords": [
+        "आयरन",
+        "गोली",
+        "iron",
+        "ifa",
+        "tablet",
+        "goli"
+      ],
+      "neg_words": [
+        "कभी कभी",
+        "kabhi kabhi",
+        "sometimes",
+        "भूल",
+        "bhool"
+      ],
+      "label": {
+        "en": "Takes iron tablet daily",
+        "hi": "रोज़ आयरन की गोली"
+      },
+      "describe": "She takes the iron-folic acid (IFA) tablet every day",
+      "q": {
+        "hi": "क्या आप रोज़ आयरन की गोली ले रही हैं?"
+      }
+    },
+    {
+      "key": "ifa_reason",
+      "type": "choice",
+      "keywords": [
+        "उल्टी",
+        "जी मिचला",
+        "कब्ज",
+        "मिली नहीं",
+        "नहीं मिली",
+        "खत्म",
+        "भूल",
+        "side",
+        "forgot"
+      ],
+      "ask_if": {
+        "field": "ifa_daily",
+        "op": "==",
+        "value": false
+      },
+      "options": [
+        {
+          "key": "side_effects",
+          "label": {
+            "en": "Side effects (nausea, constipation)",
+            "hi": "उल्टी / कब्ज़ होती है"
+          },
+          "synonyms": [
+            "उल्टी",
+            "जी मिचला",
+            "मितली",
+            "कब्ज",
+            "कब्ज़",
+            "side effect",
+            "ulti"
+          ]
+        },
+        {
+          "key": "not_available",
+          "label": {
+            "en": "Not available / ran out",
+            "hi": "गोली नहीं मिली / खत्म"
+          },
+          "synonyms": [
+            "नहीं मिली",
+            "मिली नहीं",
+            "खत्म",
+            "ख़त्म",
+            "not available",
+            "khatam"
+          ]
+        },
+        {
+          "key": "forgot",
+          "label": {
+            "en": "Forgets",
+            "hi": "भूल जाती हूँ"
+          },
+          "synonyms": [
+            "भूल",
+            "याद नहीं",
+            "forgot",
+            "bhool"
+          ]
+        }
+      ],
+      "label": {
+        "en": "Why not daily",
+        "hi": "रोज़ क्यों नहीं"
+      },
+      "describe": "Why she does not take the iron tablet every day",
+      "q": {
+        "hi": "रोज़ गोली क्यों नहीं ले पातीं? उल्टी होती है, गोली नहीं मिली, या भूल जाती हैं?"
+      }
+    },
+    {
+      "key": "td_done",
+      "type": "yesno",
+      "keywords": [
+        "टीडी",
+        "टीका",
+        "टीके",
+        "टिटनेस",
+        "इंजेक्शन",
+        "td",
+        "tetanus",
+        "injection",
+        "teeka"
+      ],
+      "label": {
+        "en": "TD vaccine given",
+        "hi": "टीडी का टीका लगा"
+      },
+      "describe": "Tetanus-diphtheria (TD) injections have been given",
+      "q": {
+        "hi": "क्या टीडी (टिटनेस) का टीका लग गया है?"
+      }
+    },
+    {
+      "key": "severe_headache",
+      "type": "yesno",
+      "keywords": [
+        "सिर",
+        "सिरदर्द",
+        "धुंधला",
+        "sir",
+        "headache",
+        "blur"
+      ],
+      "label": {
+        "en": "Severe headache / blurred vision",
+        "hi": "तेज़ सिरदर्द / धुंधला दिखना"
+      },
+      "describe": "Severe headache or blurred vision",
+      "q": {
+        "hi": "क्या बहुत तेज़ सिरदर्द होता है, या धुंधला दिखता है?"
+      }
+    },
+    {
+      "key": "headache_days",
+      "type": "number",
+      "unit": "days",
+      "min": 0,
+      "max": 60,
+      "keywords": [
+        "दिन से",
+        "कल से",
+        "परसों से",
+        "हफ्ते",
+        "हफ़्ते",
+        "since",
+        "din se"
+      ],
+      "ask_if": {
+        "field": "severe_headache",
+        "op": "==",
+        "value": true
+      },
+      "label": {
+        "en": "Headache since (days)",
+        "hi": "सिरदर्द कितने दिन से"
+      },
+      "describe": "For how many days she has had the severe headache",
+      "q": {
+        "hi": "सिरदर्द कितने दिन से है?"
+      },
+      "requires_words": [
+        "सिर",
+        "दर्द",
+        "headache"
+      ]
+    },
+    {
+      "key": "swelling",
+      "type": "yesno",
+      "keywords": [
+        "सूजन",
+        "सूज",
+        "sujan",
+        "swelling"
+      ],
+      "label": {
+        "en": "Swelling of face or hands",
+        "hi": "चेहरे या हाथों पर सूजन"
+      },
+      "describe": "Swelling of the face or hands",
+      "q": {
+        "hi": "क्या चेहरे या हाथों पर सूजन है?"
+      }
+    },
+    {
+      "key": "bleeding",
+      "type": "yesno",
+      "keywords": [
+        "खून",
+        "रक्तस्राव",
+        "khoon",
+        "bleeding"
+      ],
+      "label": {
+        "en": "Vaginal bleeding",
+        "hi": "योनि से खून आना"
+      },
+      "describe": "Any bleeding from the vagina",
+      "q": {
+        "hi": "क्या कभी खून आया है?"
+      }
+    },
+    {
+      "key": "bleeding_amount",
+      "type": "choice",
+      "keywords": [
+        "धब्बे",
+        "थोड़ा",
+        "ज़्यादा",
+        "बहुत",
+        "spotting",
+        "heavy"
+      ],
+      "ask_if": {
+        "field": "bleeding",
+        "op": "==",
+        "value": true
+      },
+      "options": [
+        {
+          "key": "spotting",
+          "label": {
+            "en": "Spotting",
+            "hi": "सिर्फ धब्बे"
+          },
+          "synonyms": [
+            "धब्बे",
+            "थोड़ा",
+            "हल्का",
+            "spotting"
+          ]
+        },
+        {
+          "key": "heavy",
+          "label": {
+            "en": "Heavy",
+            "hi": "ज़्यादा"
+          },
+          "synonyms": [
+            "ज़्यादा",
+            "ज्यादा",
+            "बहुत",
+            "heavy"
+          ]
+        }
+      ],
+      "label": {
+        "en": "How much bleeding",
+        "hi": "खून कितना"
+      },
+      "describe": "Whether the bleeding is just spotting or heavy",
+      "q": {
+        "hi": "खून कितना आया? सिर्फ धब्बे, या ज़्यादा?"
+      },
+      "requires_words": [
+        "खून",
+        "धब्बे",
+        "bleeding",
+        "spotting",
+        "khoon"
+      ]
+    },
+    {
+      "key": "fever",
+      "type": "yesno",
+      "keywords": [
+        "बुखार",
+        "bukhar",
+        "fever"
+      ],
+      "label": {
+        "en": "Fever",
+        "hi": "बुखार"
+      },
+      "describe": "She has fever",
+      "q": {
+        "hi": "क्या बुखार है?"
+      }
+    },
+    {
+      "key": "fetal_movement_ok",
+      "type": "yesno",
+      "keywords": [
+        "हिल",
+        "हलचल",
+        "हिलता",
+        "हिलती",
+        "लात",
+        "movement",
+        "kick"
+      ],
+      "neg_words": [
+        "कम",
+        "kam",
+        "less",
+        "बंद",
+        "नहीं के बराबर"
+      ],
+      "label": {
+        "en": "Baby moves normally",
+        "hi": "पेट में बच्चे की हलचल ठीक"
+      },
+      "describe": "The baby in the womb moves normally",
+      "q": {
+        "hi": "क्या पेट में बच्चा ठीक से हिलता है?"
+      },
+      "ask_if": {
+        "field": "_ctx.weeks",
+        "op": ">=",
+        "value": 20
+      }
+    },
+    {
+      "key": "delivery_place",
+      "type": "choice",
+      "keywords": [
+        "डिलीवरी",
+        "अस्पताल",
+        "घर",
+        "सरकारी",
+        "प्राइवेट",
+        "delivery",
+        "hospital",
+        "ghar"
+      ],
+      "label": {
+        "en": "Planned place of delivery",
+        "hi": "डिलीवरी कहाँ होगी"
+      },
+      "describe": "Where she plans to deliver",
+      "options": [
+        {
+          "key": "govt_facility",
+          "label": {
+            "en": "Government hospital",
+            "hi": "सरकारी अस्पताल"
+          },
+          "synonyms": [
+            "सरकारी",
+            "sarkari",
+            "government",
+            "govt",
+            "पीएचसी",
+            "phc",
+            "सीएचसी",
+            "chc",
+            "सिविल",
+            "civil",
+            "जिला अस्पताल",
+            "district hospital",
+            "प्राथमिक"
+          ]
+        },
+        {
+          "key": "private_facility",
+          "label": {
+            "en": "Private hospital",
+            "hi": "प्राइवेट अस्पताल"
+          },
+          "synonyms": [
+            "प्राइवेट",
+            "निजी",
+            "private",
+            "नर्सिंग होम",
+            "nursing home"
+          ]
+        },
+        {
+          "key": "home",
+          "label": {
+            "en": "Home",
+            "hi": "घर"
+          },
+          "synonyms": [
+            "घर",
+            "ghar",
+            "home"
+          ]
+        },
+        {
+          "key": "undecided",
+          "label": {
+            "en": "Not decided",
+            "hi": "तय नहीं"
+          },
+          "synonyms": [
+            "पता नहीं",
+            "तय नहीं",
+            "सोचा नहीं",
+            "not decided",
+            "undecided"
+          ]
+        }
+      ],
+      "q": {
+        "hi": "डिलीवरी कहाँ करवाने का सोचा है?"
+      }
+    },
+    {
+      "key": "transport_ready",
+      "type": "yesno",
+      "keywords": [
+        "गाड़ी",
+        "गाडी",
+        "वाहन",
+        "एम्बुलेंस",
+        "इंतज़ाम",
+        "इंतजाम",
+        "transport",
+        "vehicle",
+        "ambulance"
+      ],
+      "label": {
+        "en": "Transport arranged",
+        "hi": "गाड़ी का इंतज़ाम"
+      },
+      "describe": "Transport to the hospital for delivery is arranged",
+      "q": {
+        "hi": "डिलीवरी के समय अस्पताल जाने के लिए गाड़ी का इंतज़ाम है?"
+      }
+    }
+  ],
+  "danger": [
+    {
+      "id": "bp_no_medicine",
+      "severity": "refer",
+      "when": {
+        "field": "bp_medicine",
+        "op": "==",
+        "value": false
+      },
+      "msg": {
+        "en": "High BP last time and not on medicine: refer to the medical officer.",
+        "hi": "पिछली बार हाई बीपी और दवा नहीं ले रहीं: डॉक्टर को रेफर करें।"
+      }
+    },
+    {
+      "id": "heavy_bleeding",
+      "severity": "refer",
+      "when": {
+        "field": "bleeding_amount",
+        "op": "==",
+        "value": "heavy"
+      },
+      "msg": {
+        "en": "Heavy bleeding in pregnancy: emergency, call 108.",
+        "hi": "गर्भावस्था में ज़्यादा खून: आपातकाल, 108 बुलाएँ।"
+      }
+    },
+    {
+      "id": "preeclampsia",
+      "severity": "refer",
+      "when": {
+        "all": [
+          {
+            "any": [
+              {
+                "field": "bp.sys",
+                "op": ">=",
+                "value": 140
+              },
+              {
+                "field": "bp.dia",
+                "op": ">=",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "severe_headache",
+                "op": "==",
+                "value": true
+              },
+              {
+                "field": "swelling",
+                "op": "==",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "msg": {
+        "en": "High BP with headache or swelling: possible pre-eclampsia. Urgent referral today.",
+        "hi": "हाई बीपी के साथ सिरदर्द या सूजन: प्री-एक्लेम्पसिया हो सकता है। आज ही तुरंत रेफर करें।"
+      }
+    },
+    {
+      "id": "high_bp",
+      "severity": "refer",
+      "when": {
+        "any": [
+          {
+            "field": "bp.sys",
+            "op": ">=",
+            "value": 140
+          },
+          {
+            "field": "bp.dia",
+            "op": ">=",
+            "value": 90
+          }
+        ]
+      },
+      "msg": {
+        "en": "High BP (140/90 or more): refer to the PHC.",
+        "hi": "हाई बीपी (140/90 या ज़्यादा): पीएचसी रेफर करें।"
+      }
+    },
+    {
+      "id": "bleeding",
+      "severity": "refer",
+      "when": {
+        "field": "bleeding",
+        "op": "==",
+        "value": true
+      },
+      "msg": {
+        "en": "Bleeding in pregnancy: emergency referral (call 108).",
+        "hi": "गर्भावस्था में खून आना: तुरंत रेफर करें (108)।"
+      }
+    },
+    {
+      "id": "less_movement",
+      "severity": "refer",
+      "when": {
+        "field": "fetal_movement_ok",
+        "op": "==",
+        "value": false
+      },
+      "msg": {
+        "en": "Baby moving less: refer today.",
+        "hi": "बच्चे की हलचल कम: आज ही रेफर करें।"
+      }
+    },
+    {
+      "id": "severe_anaemia",
+      "severity": "refer",
+      "when": {
+        "field": "hb_g_dl",
+        "op": "<",
+        "value": 7
+      },
+      "msg": {
+        "en": "Severe anaemia (Hb below 7): refer.",
+        "hi": "गंभीर खून की कमी (Hb 7 से कम): रेफर करें।"
+      }
+    },
+    {
+      "id": "headache",
+      "severity": "refer",
+      "when": {
+        "field": "severe_headache",
+        "op": "==",
+        "value": true
+      },
+      "msg": {
+        "en": "Severe headache or blurred vision: check BP and refer.",
+        "hi": "तेज़ सिरदर्द या धुंधला दिखना: बीपी जाँचें और रेफर करें।"
+      }
+    },
+    {
+      "id": "fever",
+      "severity": "watch",
+      "when": {
+        "field": "fever",
+        "op": "==",
+        "value": true
+      },
+      "msg": {
+        "en": "Fever: test for malaria if advised, refer if high or lasting.",
+        "hi": "बुखार: ज़रूरत हो तो मलेरिया जाँच, तेज़ या लगातार हो तो रेफर करें।"
+      }
+    },
+    {
+      "id": "anaemia",
+      "severity": "watch",
+      "when": {
+        "all": [
+          {
+            "field": "hb_g_dl",
+            "op": "<",
+            "value": 11
+          },
+          {
+            "field": "hb_g_dl",
+            "op": ">=",
+            "value": 7
+          }
+        ]
+      },
+      "msg": {
+        "en": "Anaemia (Hb below 11): daily iron, iron-rich food, follow up.",
+        "hi": "खून की कमी (Hb 11 से कम): रोज़ आयरन, आयरन वाला खाना, फॉलो-अप।"
+      }
+    },
+    {
+      "id": "swelling",
+      "severity": "watch",
+      "when": {
+        "field": "swelling",
+        "op": "==",
+        "value": true
+      },
+      "msg": {
+        "en": "Swelling of face or hands: check BP at every visit.",
+        "hi": "चेहरे या हाथों पर सूजन: हर बार बीपी जाँचें।"
+      }
+    },
+    {
+      "id": "no_ifa",
+      "severity": "advise",
+      "when": {
+        "field": "ifa_daily",
+        "op": "==",
+        "value": false
+      },
+      "msg": {
+        "en": "Counsel: take one iron tablet daily.",
+        "hi": "सलाह: रोज़ एक आयरन की गोली लें।"
+      }
+    },
+    {
+      "id": "no_td",
+      "severity": "advise",
+      "when": {
+        "field": "td_done",
+        "op": "==",
+        "value": false
+      },
+      "msg": {
+        "en": "Arrange TD vaccine at the next VHND.",
+        "hi": "अगले VHND पर टीडी का टीका लगवाएँ।"
+      }
+    },
+    {
+      "id": "home_delivery",
+      "severity": "advise",
+      "when": {
+        "field": "delivery_place",
+        "op": "in",
+        "value": [
+          "home",
+          "undecided"
+        ]
+      },
+      "msg": {
+        "en": "Counsel for delivery at a health facility.",
+        "hi": "अस्पताल में डिलीवरी की सलाह दें।"
+      }
+    },
+    {
+      "id": "no_transport",
+      "severity": "advise",
+      "when": {
+        "field": "transport_ready",
+        "op": "==",
+        "value": false
+      },
+      "msg": {
+        "en": "Plan transport now: free 102 / 108 ambulance number.",
+        "hi": "गाड़ी का इंतज़ाम अभी करें: 102 / 108 मुफ़्त एम्बुलेंस नंबर दें।"
+      }
+    },
+    {
+      "id": "ifa_side_effects",
+      "severity": "advise",
+      "when": {
+        "field": "ifa_reason",
+        "op": "==",
+        "value": "side_effects"
+      },
+      "msg": {
+        "en": "Take the iron tablet after food or at night; tell the ANM if it continues.",
+        "hi": "आयरन की गोली खाने के बाद या रात को लें; परेशानी रहे तो एएनएम को बताएँ।"
+      }
+    },
+    {
+      "id": "ifa_stock",
+      "severity": "advise",
+      "when": {
+        "field": "ifa_reason",
+        "op": "==",
+        "value": "not_available"
+      },
+      "msg": {
+        "en": "Give iron tablets from your stock or get them at the next VHND.",
+        "hi": "अपने स्टॉक से आयरन की गोली दें या अगले VHND पर दिलवाएँ।"
+      }
+    }
+  ],
+  "demo_transcript": [
+    "आशा: नमस्ते सुनीता जी, सातवाँ महीना चल रहा है, आज की जाँच करते हैं।",
+    "आशा: बीपी नापा है, 150 बाय 95 आया है।",
+    "सुनीता: दीदी, दो-तीन दिन से सिर में बहुत तेज़ दर्द है, और आँखों के आगे धुंधला दिखता है।",
+    "सुनीता: चेहरे और हाथों में भी सूजन आ गई है।",
+    "आशा: वज़न 58 किलो है। आयरन की गोली रोज़ ले रही हो? सुनीता: हाँ, रोज़ लेती हूँ।",
+    "सुनीता: टीडी के दोनों टीके लग गए हैं। खून नहीं आया, बुखार भी नहीं है।",
+    "सुनीता: बच्चा पेट में ठीक से हिलता है।",
+    "आशा: डिलीवरी कहाँ करवाओगी? सुनीता: सरकारी अस्पताल में, पर गाड़ी का इंतज़ाम अभी नहीं हुआ।",
+    "सुनीता: पिछली बार ऑपरेशन से बच्चा हुआ था।"
+  ]
+}

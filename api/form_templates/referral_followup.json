@@ -1,0 +1,264 @@
+{
+  "id": "referral_followup",
+  "version": 1,
+  "title": {
+    "en": "Referral follow-up",
+    "hi": "रेफरल फॉलो-अप"
+  },
+  "subject": "any",
+  "source_note": "Created automatically the day after a visit with a 'refer' danger sign (idea from the Community Health Toolkit's follow-up tasks).",
+  "fields": [
+    {
+      "key": "reached_facility",
+      "type": "yesno",
+      "keywords": [
+        "गए",
+        "गई",
+        "गये",
+        "पहुँच",
+        "पहुंच",
+        "अस्पताल",
+        "केंद्र",
+        "दिखाया",
+        "hospital"
+      ],
+      "label": {
+        "en": "Went to the health facility",
+        "hi": "स्वास्थ्य केंद्र गए"
+      },
+      "describe": "The family took the patient to the hospital or health centre after the referral",
+      "q": {
+        "hi": "क्या आप अस्पताल या स्वास्थ्य केंद्र गए थे?"
+      }
+    },
+    {
+      "key": "treatment_received",
+      "type": "yesno",
+      "keywords": [
+        "इलाज",
+        "दवा",
+        "दवाई",
+        "इंजेक्शन",
+        "भर्ती",
+        "डॉक्टर",
+        "treatment"
+      ],
+      "ask_if": {
+        "field": "reached_facility",
+        "op": "==",
+        "value": true
+      },
+      "label": {
+        "en": "Got treatment there",
+        "hi": "वहाँ इलाज मिला"
+      },
+      "describe": "They received treatment or medicine at the facility",
+      "q": {
+        "hi": "क्या वहाँ इलाज या दवा मिली?"
+      }
+    },
+    {
+      "key": "not_reached_reason",
+      "type": "choice",
+      "keywords": [
+        "गाड़ी",
+        "गाडी",
+        "साधन",
+        "पैसे",
+        "पैसा",
+        "घरवाले",
+        "मना"
+      ],
+      "ask_if": {
+        "field": "reached_facility",
+        "op": "==",
+        "value": false
+      },
+      "options": [
+        {
+          "key": "transport",
+          "label": {
+            "en": "No transport",
+            "hi": "गाड़ी / साधन नहीं"
+          },
+          "synonyms": [
+            "गाड़ी",
+            "गाडी",
+            "साधन",
+            "एम्बुलेंस",
+            "transport"
+          ]
+        },
+        {
+          "key": "money",
+          "label": {
+            "en": "Money",
+            "hi": "पैसे की कमी"
+          },
+          "synonyms": [
+            "पैसे",
+            "पैसा",
+            "खर्च",
+            "money"
+          ]
+        },
+        {
+          "key": "family",
+          "label": {
+            "en": "Family did not agree",
+            "hi": "घरवालों ने मना किया"
+          },
+          "synonyms": [
+            "घरवाले",
+            "परिवार",
+            "मना",
+            "सास",
+            "family"
+          ]
+        },
+        {
+          "key": "felt_better",
+          "label": {
+            "en": "Felt better",
+            "hi": "ठीक लगने लगा"
+          },
+          "synonyms": [
+            "आराम",
+            "better"
+          ]
+        }
+      ],
+      "label": {
+        "en": "Why not",
+        "hi": "क्यों नहीं गए"
+      },
+      "describe": "Why they could not go to the facility",
+      "q": {
+        "hi": "क्यों नहीं जा पाए? गाड़ी नहीं मिली, पैसे, या घरवालों ने मना किया?"
+      }
+    },
+    {
+      "key": "condition_now",
+      "type": "choice",
+      "keywords": [
+        "बेहतर",
+        "आराम",
+        "वैसा",
+        "वैसे",
+        "वैसी",
+        "खराब",
+        "ख़राब",
+        "बिगड़",
+        "better",
+        "worse"
+      ],
+      "options": [
+        {
+          "key": "better",
+          "label": {
+            "en": "Better",
+            "hi": "बेहतर"
+          },
+          "synonyms": [
+            "बेहतर",
+            "आराम",
+            "better"
+          ]
+        },
+        {
+          "key": "same",
+          "label": {
+            "en": "Same",
+            "hi": "वैसा ही"
+          },
+          "synonyms": [
+            "वैसा ही",
+            "वैसे ही",
+            "वैसी ही",
+            "same"
+          ]
+        },
+        {
+          "key": "worse",
+          "label": {
+            "en": "Worse",
+            "hi": "खराब"
+          },
+          "synonyms": [
+            "खराब",
+            "ख़राब",
+            "बिगड़",
+            "worse"
+          ]
+        }
+      ],
+      "label": {
+        "en": "Condition now",
+        "hi": "अब हालत"
+      },
+      "describe": "How the patient is now compared with the referral day",
+      "q": {
+        "hi": "अब हालत कैसी है? पहले से बेहतर, वैसी ही, या खराब?"
+      }
+    }
+  ],
+  "danger": [
+    {
+      "id": "worse",
+      "severity": "refer",
+      "when": {
+        "field": "condition_now",
+        "op": "==",
+        "value": "worse"
+      },
+      "msg": {
+        "en": "Getting worse: take to hospital now (call 108).",
+        "hi": "हालत खराब हो रही है: अभी अस्पताल ले जाएँ (108)।"
+      }
+    },
+    {
+      "id": "not_reached",
+      "severity": "refer",
+      "when": {
+        "field": "reached_facility",
+        "op": "==",
+        "value": false
+      },
+      "msg": {
+        "en": "Referral not completed: arrange transport (102/108) and inform the ANM today.",
+        "hi": "रेफरल पूरा नहीं हुआ: आज ही 102/108 से गाड़ी और एएनएम को सूचना।"
+      }
+    },
+    {
+      "id": "same",
+      "severity": "watch",
+      "when": {
+        "field": "condition_now",
+        "op": "==",
+        "value": "same"
+      },
+      "msg": {
+        "en": "No improvement yet: visit again tomorrow.",
+        "hi": "अभी सुधार नहीं: कल फिर भ्रमण करें।"
+      }
+    },
+    {
+      "id": "no_treatment",
+      "severity": "watch",
+      "when": {
+        "field": "treatment_received",
+        "op": "==",
+        "value": false
+      },
+      "msg": {
+        "en": "Reached but no treatment: inform the ANM.",
+        "hi": "पहुँचे पर इलाज नहीं मिला: एएनएम को बताएँ।"
+      }
+    }
+  ],
+  "demo_transcript": [
+    "आशा: नमस्ते, कल अस्पताल गए थे? माँ: हाँ दीदी, गए थे।",
+    "माँ: डॉक्टर ने दवाई दी।",
+    "माँ: अब बच्चा पहले से बेहतर है, दूध भी पी रहा है।"
+  ]
+}
